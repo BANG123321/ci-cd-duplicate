@@ -1,5 +1,6 @@
 import sys
 import os
+import pandas as pd
 
 sys.path.insert(
     0,
@@ -15,6 +16,12 @@ def test_no_duplicates():
         "data/dataset.csv",
         "data/test_processed_dataset.csv"
     )
+    assert df.duplicated().sum() == 0
 
-    assert df.duplicated().sum() == 0, \
-        "Duplicate rows were not fully removed"
+def test_row_count():
+    original = pd.read_csv("data/dataset.csv")
+    processed = load_and_process_data(
+        "data/dataset.csv",
+        "data/test_processed_dataset.csv"
+    )
+    assert len(processed) == len(original.drop_duplicates())
